@@ -7,11 +7,11 @@
 
 .hero-container {
     position: relative;
-    height: 100vh;
+    min-height: 100vh;
     display: flex;
     align-items: center;
-    padding: 0 4rem;
-    padding-top: 5rem;
+    padding: 6rem 4rem 4rem;
+    box-sizing: border-box;
 }
 
 .hero-background {
@@ -43,14 +43,14 @@
     display: block;
     color: #C41E3A;
     font-weight: 700;
-    font-size: 0.85rem;
+    font-size: clamp(0.75rem, 2vw, 0.85rem);
     letter-spacing: 2px;
     margin-bottom: 1.5rem;
 }
 
 .hero-title {
     font-family: 'Playfair Display', serif;
-    font-size: clamp(3rem, 8vw, 5.5rem);
+    font-size: clamp(2.5rem, 8vw, 5.5rem);
     font-weight: 900;
     line-height: 1.1;
     margin-bottom: 2.5rem;
@@ -62,7 +62,7 @@
 }
 
 .hero-description {
-    font-size: 1.1rem;
+    font-size: clamp(0.95rem, 2.5vw, 1.1rem);
     line-height: 1.6;
     color: rgba(255, 255, 255, 0.8);
     max-width: 500px;
@@ -71,6 +71,7 @@
 
 .hero-buttons {
     display: flex;
+    flex-wrap: wrap;
     gap: 1.5rem;
     margin-bottom: 5rem;
 }
@@ -103,24 +104,41 @@
 
 .hero-features {
     display: flex;
-    gap: 3rem;
+    flex-wrap: wrap;
+    gap: 2rem;
 }
 
 .feature-item {
     display: flex;
     align-items: center;
     gap: 0.75rem;
-    font-size: 0.95rem;
+    font-size: 0.9rem;
     font-weight: 600;
 }
 
 .feature-icon {
     color: #C41E3A;
-    font-size: 1.2rem;
+    font-size: 1.1rem;
 }
 
-@media (max-width: 1024px) {
+@media (max-width: 768px) {
     .hero-container {
-        padding: 0 2rem;
+        padding: 8rem 1.5rem 4rem;
+        text-align: center;
+        justify-content: center;
+    }
+    .hero-overlay {
+        background: rgba(0,0,0,0.7);
+    }
+    .hero-description {
+        margin-left: auto;
+        margin-right: auto;
+    }
+    .hero-buttons {
+        justify-content: center;
+    }
+    .hero-features {
+        justify-content: center;
+        gap: 1.5rem;
     }
 }

@@ -16,18 +16,13 @@
 }
 
 .founder-intro {
-    font-size: 1.5rem;
+    font-size: clamp(1.2rem, 4vw, 1.5rem);
     font-weight: 600;
     margin-bottom: 1rem;
 }
 
-.name-red {
-    color: #C41E3A;
-    font-style: italic;
-}
-
 .founder-desc {
-    font-size: 1.1rem;
+    font-size: clamp(0.95rem, 2vw, 1.1rem);
     line-height: 1.6;
     color: rgba(255, 255, 255, 0.7);
     margin-bottom: 3rem;
@@ -36,20 +31,19 @@
 .story-points {
     display: flex;
     flex-direction: column;
-    gap: 2rem;
+    gap: 1.5rem;
     margin-bottom: 3rem;
 }
 
 .story-item {
     display: flex;
-    gap: 1.5rem;
+    gap: 1.25rem;
 }
 
 .story-icon {
-    width: 40px;
-    height: 40px;
+    width: 36px;
+    height: 36px;
     background: rgba(196, 30, 58, 0.1);
-    border: 1px solid rgba(196, 30, 58, 0.2);
     border-radius: 8px;
     display: flex;
     align-items: center;
@@ -59,15 +53,14 @@
 }
 
 .story-text h4 {
-    font-size: 1rem;
+    font-size: 0.95rem;
     font-weight: 700;
-    margin-bottom: 0.5rem;
+    margin-bottom: 0.25rem;
 }
 
 .story-text p {
-    font-size: 0.9rem;
+    font-size: 0.85rem;
     color: rgba(255, 255, 255, 0.6);
-    line-height: 1.5;
 }
 
 .manifesto-box {
@@ -80,15 +73,9 @@
     align-items: center;
 }
 
-.lightning {
-    font-size: 2rem;
-    color: #C41E3A;
-}
-
 .manifesto-box p {
-    font-size: 1.25rem;
+    font-size: clamp(1rem, 3vw, 1.25rem);
     font-weight: 700;
-    line-height: 1.4;
 }
 
 .story-visual {
@@ -97,7 +84,7 @@
 
 .founder-img-wrapper {
     position: sticky;
-    top: 100px;
+    top: 120px;
     border-radius: 1.5rem;
     overflow: hidden;
 }
@@ -113,7 +100,7 @@
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
-    font-size: 4rem;
+    font-size: clamp(2rem, 10vw, 4rem);
     font-weight: 900;
     color: rgba(255, 255, 255, 0.2);
     letter-spacing: 5px;
@@ -124,18 +111,19 @@
     display: flex;
     justify-content: space-between;
     align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 2rem;
     margin-bottom: 4rem;
 }
 
 .trainee-intro {
     max-width: 400px;
     color: rgba(255, 255, 255, 0.6);
-    font-size: 1rem;
 }
 
 .testimonial-row {
     display: grid;
-    grid-template-columns: repeat(5, 1fr);
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
     gap: 1.5rem;
     margin-bottom: 5rem;
 }
@@ -145,41 +133,6 @@
     border: 1px solid rgba(255, 255, 255, 0.05);
     border-radius: 1rem;
     padding: 2rem;
-    display: flex;
-    flex-direction: column;
-}
-
-.quote-mark {
-    font-size: 3rem;
-    color: #C41E3A;
-    line-height: 1;
-    margin-bottom: 0.5rem;
-    opacity: 0.5;
-}
-
-.test-card-v2 p {
-    font-size: 0.85rem;
-    color: rgba(255, 255, 255, 0.8);
-    line-height: 1.5;
-    flex-grow: 1;
-    margin-bottom: 2rem;
-}
-
-.test-author {
-    display: flex;
-    flex-direction: column;
-}
-
-.author-name {
-    font-weight: 700;
-    color: #C41E3A;
-    font-size: 0.9rem;
-    margin-bottom: 0.25rem;
-}
-
-.author-role {
-    font-size: 0.8rem;
-    color: rgba(255, 255, 255, 0.5);
 }
 
 .cta-banner {
@@ -190,21 +143,12 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-}
-
-.banner-text {
-    display: flex;
-    gap: 1.5rem;
-    align-items: center;
-}
-
-.star-icon {
-    font-size: 2rem;
-    color: #C41E3A;
+    flex-wrap: wrap;
+    gap: 2rem;
 }
 
 .banner-text p {
-    font-size: 1.5rem;
+    font-size: clamp(1.2rem, 3vw, 1.5rem);
     font-weight: 700;
 }
 
@@ -215,35 +159,29 @@
     border: none;
     border-radius: 0.75rem;
     font-weight: 800;
-    font-size: 1rem;
     cursor: pointer;
-    transition: all 0.3s ease;
-}
-
-.join-rebellion:hover {
-    background: #8B0000;
-    transform: scale(1.05);
-}
-
-@media (max-width: 1200px) {
-    .testimonial-row {
-        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    }
 }
 
 @media (max-width: 1024px) {
+    .founder-story {
+        padding: 6rem 1.5rem;
+    }
     .story-main {
         grid-template-columns: 1fr;
+        gap: 3rem;
+    }
+    .founder-img-wrapper {
+        position: static;
+        max-width: 500px;
+        margin: 0 auto;
     }
     .trainee-header {
         flex-direction: column;
         align-items: flex-start;
-        gap: 1rem;
     }
     .cta-banner {
-        flex-direction: column;
-        gap: 2rem;
-        text-align: center;
         padding: 2rem;
+        justify-content: center;
+        text-align: center;
     }
 }

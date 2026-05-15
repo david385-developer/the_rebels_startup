@@ -1,8 +1,11 @@
+import { useState } from 'react';
 import './index.css';
 
 const Navbar = () => {
+    const [isMenuOpen, setIsMenuOpen] = useState(false);
+
     return (
-        <nav className="rebel-navbar">
+        <nav className="navbar">
             <div className="navbar-container">
                 <div className="navbar-logo">
                     <div className="logo-icon">
@@ -16,7 +19,7 @@ const Navbar = () => {
                     </div>
                 </div>
 
-                <div className="navbar-links">
+                <div className={`navbar-links ${isMenuOpen ? 'active' : ''}`}>
                     <a href="/" className="nav-link active">Home</a>
                     <a href="/" className="nav-link">About</a>
                     <a href="/" className="nav-link">Hire From Us</a>
@@ -25,9 +28,19 @@ const Navbar = () => {
                     <a href="/" className="nav-link">Projects</a>
                 </div>
 
-                <button className="enroll-button">
-                    Enroll Now →
-                </button>
+                <div className="navbar-actions">
+                    <button className="enroll-button">Enroll Now</button>
+                    <button 
+                        className="mobile-toggle" 
+                        onClick={() => setIsMenuOpen(!isMenuOpen)}
+                    >
+                        <div className={`hamburger ${isMenuOpen ? 'open' : ''}`}>
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                        </div>
+                    </button>
+                </div>
             </div>
         </nav>
     );

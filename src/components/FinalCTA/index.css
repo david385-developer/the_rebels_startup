@@ -6,19 +6,6 @@
     overflow: hidden;
 }
 
-.final-cta-section-v2::before, .final-cta-section-v2::after {
-    content: '';
-    position: absolute;
-    top: 50%;
-    width: 30%;
-    height: 60%;
-    background: radial-gradient(circle, rgba(196, 30, 58, 0.15) 0%, transparent 70%);
-    filter: blur(50px);
-}
-
-.final-cta-section-v2::before { left: -10%; transform: rotate(45deg); }
-.final-cta-section-v2::after { right: -10%; transform: rotate(-45deg); }
-
 .cta-v2-container {
     max-width: 800px;
     margin: 0 auto;
@@ -30,27 +17,21 @@
     color: #C41E3A;
     font-weight: 800;
     letter-spacing: 3px;
-    font-size: 1.2rem;
+    font-size: clamp(1rem, 2vw, 1.2rem);
     display: block;
     margin-bottom: 1rem;
 }
 
-.lightning-icon {
-    font-size: 2.5rem;
-    color: #C41E3A;
-    margin-bottom: 2rem;
-}
-
 .cta-v2-title {
     font-family: 'Playfair Display', serif;
-    font-size: clamp(3rem, 7vw, 5.5rem);
+    font-size: clamp(2.5rem, 7vw, 5.5rem);
     font-weight: 900;
-    line-height: 1;
+    line-height: 1.1;
     margin-bottom: 3rem;
 }
 
 .cta-v2-desc {
-    font-size: 1.1rem;
+    font-size: clamp(0.95rem, 2vw, 1.1rem);
     color: rgba(255, 255, 255, 0.7);
     line-height: 1.6;
     margin-bottom: 4rem;
@@ -59,61 +40,32 @@
     margin-right: auto;
 }
 
-.cta-v2-button-wrapper {
-    position: relative;
-    display: inline-block;
-    margin-bottom: 3rem;
-}
-
 .join-rebel-btn {
-    padding: 1.25rem 4rem;
+    padding: 1.25rem 3rem;
     background: #C41E3A;
     color: #fff;
     border: none;
     border-radius: 0.75rem;
     font-weight: 800;
-    font-size: 1.25rem;
+    font-size: clamp(1rem, 2.5vw, 1.25rem);
     cursor: pointer;
-    position: relative;
-    z-index: 2;
     box-shadow: 0 0 30px rgba(196, 30, 58, 0.5);
     transition: all 0.3s ease;
-}
-
-.join-rebel-btn:hover {
-    transform: scale(1.05);
-    background: #8B0000;
-    box-shadow: 0 0 50px rgba(196, 30, 58, 0.8);
-}
-
-.cta-glow {
-    position: absolute;
-    inset: -20px;
-    background: radial-gradient(circle, rgba(196, 30, 58, 0.4) 0%, transparent 70%);
-    filter: blur(20px);
-    z-index: 1;
 }
 
 .cta-v2-footer {
     display: flex;
     justify-content: center;
     align-items: center;
+    flex-wrap: wrap;
     gap: 0.75rem;
     color: rgba(255, 255, 255, 0.6);
     font-weight: 600;
     font-size: 0.9rem;
 }
 
-.check-icon {
-    color: #C41E3A;
-    border: 1px solid #C41E3A;
-    border-radius: 4px;
-    padding: 0 4px;
-    font-size: 0.7rem;
-}
-
 @media (max-width: 768px) {
     .final-cta-section-v2 {
-        padding: 6rem 2rem;
+        padding: 6rem 1.5rem;
     }
 }

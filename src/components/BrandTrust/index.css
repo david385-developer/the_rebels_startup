@@ -1,6 +1,6 @@
 .brand-trust {
     background-color: #050a1f;
-    padding: 15rem 2rem;
+    padding: 10rem 2rem;
     position: relative;
     overflow: hidden;
     background-image: radial-gradient(circle at center, rgba(196, 30, 58, 0.05) 0%, transparent 70%);
@@ -39,7 +39,6 @@
     object-fit: cover;
 }
 
-/* Precise positioning to avoid overlapping the central text area */
 .avatar-1 { top: 0; left: 5%; width: 140px; height: 140px; }
 .avatar-2 { top: -80px; left: 35%; width: 130px; height: 130px; }
 .avatar-3 { top: -60px; right: 25%; width: 150px; height: 150px; }
@@ -49,16 +48,16 @@
 
 .trust-content {
     position: relative;
-    z-index: 10; /* Ensures text is above orbit area if they intersect slightly */
+    z-index: 10;
     width: 100%;
     text-align: center;
 }
 
 .trust-title {
-    font-size: 3.5rem;
+    font-size: clamp(2rem, 6vw, 3.5rem);
     font-weight: 800;
     color: #e2ff31;
-    margin-bottom: 5rem;
+    margin-bottom: 4rem;
     text-shadow: 0 4px 20px rgba(0,0,0,0.5);
 }
 
@@ -67,34 +66,33 @@
     backdrop-filter: blur(20px);
     border: 1px solid rgba(255, 255, 255, 0.05);
     border-radius: 2rem;
-    padding: 4rem;
+    padding: 3rem;
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: 4rem;
+    gap: 3rem;
     box-shadow: 0 20px 50px rgba(0,0,0,0.3);
 }
 
 .logo-box {
     display: flex;
     align-items: center;
-    gap: 1rem;
+    gap: 0.75rem;
     opacity: 0.6;
     transition: all 0.3s ease;
 }
 
 .logo-box:hover {
     opacity: 1;
-    transform: scale(1.1);
 }
 
 .logo-box img {
-    height: 36px;
+    height: 30px;
     filter: brightness(0) invert(1);
 }
 
 .logo-box span {
-    font-size: 1.75rem;
+    font-size: clamp(1.1rem, 3vw, 1.5rem);
     font-weight: 700;
     letter-spacing: -0.5px;
     color: #ffffff;
@@ -102,12 +100,24 @@
 
 @media (max-width: 1024px) {
     .brand-trust {
-        padding: 8rem 2rem;
-    }
-    .trust-title {
-        font-size: 2.5rem;
+        padding: 6rem 1.5rem;
     }
     .avatars-orbit {
         display: none;
+    }
+    .logos-grid {
+        padding: 2rem;
+        gap: 2rem;
+        border-radius: 1.5rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .logos-grid {
+        gap: 1.5rem;
+    }
+    .logo-box {
+        width: 100%;
+        justify-content: center;
     }
 }
