@@ -1,0 +1,113 @@
+.brand-trust {
+    background-color: #050a1f;
+    padding: 15rem 2rem;
+    position: relative;
+    overflow: hidden;
+    background-image: radial-gradient(circle at center, rgba(196, 30, 58, 0.05) 0%, transparent 70%);
+}
+
+.trust-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.avatars-orbit {
+    position: absolute;
+    inset: -100px;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.avatar-wrapper {
+    position: absolute;
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    border: 4px solid #050a1f;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    transition: all 0.5s ease;
+}
+
+.avatar-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Precise positioning to avoid overlapping the central text area */
+.avatar-1 { top: 0; left: 5%; width: 140px; height: 140px; }
+.avatar-2 { top: -80px; left: 35%; width: 130px; height: 130px; }
+.avatar-3 { top: -60px; right: 25%; width: 150px; height: 150px; }
+.avatar-4 { top: 15%; right: -50px; width: 140px; height: 140px; }
+.avatar-5 { bottom: 20%; left: -80px; width: 130px; height: 130px; }
+.avatar-6 { bottom: -100px; right: 15%; width: 160px; height: 160px; }
+
+.trust-content {
+    position: relative;
+    z-index: 10; /* Ensures text is above orbit area if they intersect slightly */
+    width: 100%;
+    text-align: center;
+}
+
+.trust-title {
+    font-size: 3.5rem;
+    font-weight: 800;
+    color: #e2ff31;
+    margin-bottom: 5rem;
+    text-shadow: 0 4px 20px rgba(0,0,0,0.5);
+}
+
+.logos-grid {
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 2rem;
+    padding: 4rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4rem;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+}
+
+.logo-box {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    opacity: 0.6;
+    transition: all 0.3s ease;
+}
+
+.logo-box:hover {
+    opacity: 1;
+    transform: scale(1.1);
+}
+
+.logo-box img {
+    height: 36px;
+    filter: brightness(0) invert(1);
+}
+
+.logo-box span {
+    font-size: 1.75rem;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    color: #ffffff;
+}
+
+@media (max-width: 1024px) {
+    .brand-trust {
+        padding: 8rem 2rem;
+    }
+    .trust-title {
+        font-size: 2.5rem;
+    }
+    .avatars-orbit {
+        display: none;
+    }
+}
